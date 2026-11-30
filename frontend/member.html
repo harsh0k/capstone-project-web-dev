@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitQueue - Member Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">FitQueue <span class="live-pill"><span class="pulse-dot"></span> LIVE FLOOR</span></div>
+        <div class="nav-links">
+            <span id="userBadge"></span>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="call-banner" id="callBanner">
+            <span id="callBannerText"></span>
+            <button class="btn btn-sm" style="background:rgba(255,255,255,0.2);" onclick="this.parentElement.style.display='none'">Dismiss</button>
+        </div>
+
+        <div class="card-header">
+            <h3>Live Gym Floor Token Board</h3>
+            <span style="font-size:0.85rem; color:#64748b;">Auto-updates in real time via WebSockets</span>
+        </div>
+        <div class="live-grid" id="liveBoard"></div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>Book Personal Training Slot</h3>
+                <form id="bookForm">
+                    <div class="form-group">
+                        <label>Choose Personal Trainer</label>
+                        <select id="trainerSelect" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label>Session Date</label>
+                        <input type="date" id="sessionDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fitness Goal / Workout Focus</label>
+                        <textarea id="fitnessGoal" rows="3" placeholder="e.g. Hypertrophy Chest & Triceps, Fat Loss HIIT..."></textarea>
+                    </div>
+                    <button type="submit" class="btn">Confirm Slot & Get Token</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>My Session Tokens & Workout Plans</h3>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Trainer & Zone</th>
+                            <th>Queue Status / Wait</th>
+                            <th>Workout Plan</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="myHistory"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div id="toastBox"></div>
+    <script src="js/member.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

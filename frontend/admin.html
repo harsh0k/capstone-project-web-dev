@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitQueue - Front Desk Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">FitQueue — Front Desk Control <span class="live-pill"><span class="pulse-dot"></span> LIVE</span></div>
+        <div class="nav-links">
+            <span id="userBadge"></span>
+            <button onclick="logout()">Logout</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card"><span>Members Today</span><h2 id="statTotal">0</h2></div>
+            <div class="stat-card" style="border-left-color:#d97706;"><span>Waiting in Queue</span><h2 id="statWaiting">0</h2></div>
+            <div class="stat-card" style="border-left-color:#16a34a;"><span>Completed Sessions</span><h2 id="statCompleted">0</h2></div>
+            <div class="stat-card" style="border-left-color:#ea580c;"><span>Est. Collection</span><h2 id="statRevenue">₹0</h2></div>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>Onboard New Trainer</h3>
+                <form id="addTrainerForm">
+                    <div class="form-group"><label>Trainer Name</label><input type="text" id="trainerName" required placeholder="Coach Vikram Singh"></div>
+                    <div class="form-group"><label>Email</label><input type="email" id="trainerEmail" required placeholder="vikram@fitqueue.com"></div>
+                    <div class="form-group"><label>Password</label><input type="password" id="trainerPass" required placeholder="Trainer@123"></div>
+                    <div class="form-group"><label>Specialty</label><input type="text" id="trainerSpec" required placeholder="Strength & Hypertrophy"></div>
+                    <div class="form-group"><label>Training Zone</label><input type="text" id="trainerZone" value="Zone A - Free Weights" required></div>
+                    <div class="form-group"><label>Session Fee (₹)</label><input type="number" id="trainerFee" value="400" required></div>
+                    <button type="submit" class="btn">Register Trainer</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Master Gym Queue (All Trainers)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Token</th>
+                            <th>Member</th>
+                            <th>Trainer & Zone</th>
+                            <th>Status</th>
+                            <th>Front Desk Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminQueue"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div id="toastBox"></div>
+    <script src="js/admin.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>
